@@ -2015,7 +2015,7 @@ async function criarCobranca(){
   const ERR={itens:"Seu carrinho mudou. Volte e confira os itens.",email:"Confira o e-mail na etapa anterior.",nome:"Confira o nome na etapa anterior.",doc:"Confira o CPF ou CNPJ na etapa anterior.",gateway:"A InfinitePay não respondeu agora. Tente de novo em alguns segundos.",config:"O pagamento online ainda não foi configurado. Fale com a nossa equipe."};
   try{const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),20000);
     const r=await fetch(CONFIG.envioUrl,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body),signal:ctl.signal});clearTimeout(t);const j=await r.json();
-    if(!j.ok||!/^https:\/\/checkout\.infinitepay\.com\.br\//.test(j.url||"")){throw new Error(ERR[j.erro]||"Não conseguimos abrir o pagamento. Tente de novo.");}
+    if(!j.ok||!/^https:\/\/checkout\.infinitepay\.(io|com\.br)\//.test(j.url||"")){throw new Error(ERR[j.erro]||"Não conseguimos abrir o pagamento. Tente de novo.");}
     LS.set("dl_pag",{ref:j.ref,total:j.total,criado:Date.now()});location.href=j.url;}
   catch(e){b.disabled=false;b.removeAttribute("aria-busy");b.textContent=`Pagar ${brl2(totalAtual())}`;$("ponerr").textContent=e&&e.message&&!/abort|fetch|JSON/i.test(e.message)?e.message:"Não conseguimos falar com o servidor de pagamento. Confira sua internet e tente de novo.";}
 }
